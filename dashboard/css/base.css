@@ -58,6 +58,7 @@ code, pre {
 
 .main-content {
     flex: 1;
+    min-width: 0;
     margin-left: var(--sidebar-width);
     padding: 24px 32px;
     display: flex;

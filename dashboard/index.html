@@ -91,27 +91,27 @@
         <main class="main-content">
             <!-- Top Header Bar -->
             <header class="top-bar">
-                <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="top-bar-left">
                     <button class="mobile-menu-toggle" id="btn-mobile-menu" aria-label="Toggle navigation">
                         <span data-icon="menu"></span>
                     </button>
-                    <div class="header-titles">
-                        <h1 class="page-header-title" id="page-heading">Locara Mission Control</h1>
-                        <p class="page-header-subtitle" id="page-subtitle">Autonomous in-flight locator self-healing, ledgers, and recovery telemetry.</p>
+                    <div class="top-bar-heading">
+                        <div class="header-titles">
+                            <h1 class="page-header-title" id="page-heading">Locara Mission Control</h1>
+                            <p class="page-header-subtitle" id="page-subtitle">Autonomous in-flight locator self-healing, ledgers, and recovery telemetry.</p>
+                        </div>
+                        <div class="header-meta-strip">
+                            <span class="meta-pill emerald"><span class="meta-dot"></span> KS 8.x - 11.7.0+ READY</span>
+                            <span class="meta-pill cyan" id="target-profile-pill"><span class="meta-dot"></span> TARGET: AUTO (Umum / Revamp / KMP)</span>
+                            <span class="connection-pill" id="connection-pill">
+                                <span class="live-pulse standby"></span>
+                                <span class="pill-text">CONNECTING...</span>
+                            </span>
+                        </div>
                     </div>
                 </div>
 
                 <div class="header-actions">
-                    <div class="badge font-mono" style="font-size: 0.78rem; padding: 6px 12px; background: rgba(16,185,129,0.12); color: var(--emerald); border: 1px solid rgba(16,185,129,0.3); border-radius: var(--radius-full); display: flex; align-items: center; gap: 6px;">
-                        <span style="color: var(--emerald);">●</span> KS 8.x - 11.7.0+ READY
-                    </div>
-                    <div class="badge badge-accent font-mono" id="target-profile-pill" style="font-size: 0.78rem; padding: 6px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-full); display: flex; align-items: center; gap: 6px;">
-                        <span style="color: var(--cyan);">●</span> TARGET: AUTO (Umum / Revamp / KMP)
-                    </div>
-                    <div class="connection-pill" id="connection-pill">
-                        <span class="live-pulse"></span>
-                        <span class="pill-text">AUTOMATION SUITE: CONNECTED</span>
-                    </div>
                     <button class="btn btn-secondary" id="btn-refresh">
                         <span class="btn-icon-wrap" data-icon="refresh"></span> Refresh
                     </button>
@@ -121,6 +121,14 @@
                 </div>
             </header>
 
+            <div class="preview-banner hidden" id="file-mode-banner" role="status">
+                <div class="preview-banner-text">
+                    <span class="btn-icon-wrap" data-icon="info"></span>
+                    <span>Mode Pratinjau Statis (<code>file://</code>): Live telemetry &amp; API memerlukan server lokal. Jalankan <code>python3 dashboard/server.py</code> lalu buka <code>http://127.0.0.1:8088</code>.</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-server-cmd">Salin Perintah</button>
+            </div>
+
             <!-- KPI Metric Cards Grid -->
             <section class="kpi-grid">
                 <div class="kpi-card">
@@ -129,9 +137,9 @@
                         <span class="kpi-icon-wrap cyan" data-icon="zap"></span>
                     </div>
                     <div class="kpi-body">
-                        <h3 class="kpi-value" id="kpi-total-healed">1,428</h3>
+                        <h3 class="kpi-value" id="kpi-total-healed">0</h3>
                         <div class="kpi-trend positive">
-                            <span class="trend-badge">+34 Regresi Aktif</span>
+                            <span class="trend-badge" id="kpi-total-trend">Menunggu Data Audit</span>
                         </div>
                     </div>
                 </div>
@@ -142,9 +150,9 @@
                         <span class="kpi-icon-wrap emerald" data-icon="checkCircle"></span>
                     </div>
                     <div class="kpi-body">
-                        <h3 class="kpi-value" id="kpi-success-rate">99.4%</h3>
+                        <h3 class="kpi-value" id="kpi-success-rate">0.0%</h3>
                         <div class="kpi-trend positive">
-                            <span class="trend-badge">Zero Aborted TC</span>
+                            <span class="trend-badge">In-Flight Recovery Rate</span>
                         </div>
                     </div>
                 </div>
@@ -155,7 +163,7 @@
                         <span class="kpi-icon-wrap violet" data-icon="clock"></span>
                     </div>
                     <div class="kpi-body">
-                        <h3 class="kpi-value" id="kpi-latency">36 ms</h3>
+                        <h3 class="kpi-value" id="kpi-latency">-</h3>
                         <div class="kpi-trend neutral">
                             <span class="trend-badge">&lt; 50ms Target SLA</span>
                         </div>
@@ -168,7 +176,7 @@
                         <span class="kpi-icon-wrap danger" data-icon="shield"></span>
                     </div>
                     <div class="kpi-body">
-                        <h3 class="kpi-value" id="kpi-lockouts">18</h3>
+                        <h3 class="kpi-value" id="kpi-lockouts">0</h3>
                         <div class="kpi-trend danger">
                             <span class="trend-badge">Aksi Bahaya Dicegah</span>
                         </div>
@@ -181,7 +189,7 @@
                         <span class="kpi-icon-wrap emerald" data-icon="checkCircle"></span>
                     </div>
                     <div class="kpi-body">
-                        <h3 class="kpi-value" id="kpi-negative-healed">142</h3>
+                        <h3 class="kpi-value" id="kpi-negative-healed">0</h3>
                         <div class="kpi-trend positive">
                             <span class="trend-badge">Intent Matching Active</span>
                         </div>
@@ -194,7 +202,7 @@
                         <span class="kpi-icon-wrap cyan" data-icon="database"></span>
                     </div>
                     <div class="kpi-body">
-                        <h3 class="kpi-value" id="kpi-sanitized-or">4,087</h3>
+                        <h3 class="kpi-value" id="kpi-sanitized-or">0</h3>
                         <div class="kpi-trend positive">
                             <span class="trend-badge">Relative XPaths Active</span>
                         </div>
@@ -208,7 +216,7 @@
                     <div class="table-toolbar">
                         <div class="search-box">
                             <span class="search-icon" data-icon="search"></span>
-                            <input type="text" id="log-search" placeholder="Cari target hint, screen context, atau locator XPath...">
+                            <input type="text" id="log-search" aria-label="Cari target hint, screen, atau XPath" placeholder="Cari target hint, screen, atau XPath...">
                         </div>
                         <div class="filter-chips">
                             <button class="chip active" data-filter="ALL">Semua</button>
@@ -236,14 +244,21 @@
                                 </tr>
                             </thead>
                             <tbody id="audit-table-body">
-                                <!-- Dynamic rows via telemetry.js -->
+                                <tr>
+                                    <td colspan="8" style="text-align: center; padding: 48px; color: var(--text-muted);">
+                                        <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+                                            <span class="empty-state-icon" data-icon="info"></span>
+                                            <span>Belum ada event audit. Jalankan tes Locara dengan audit ledger aktif atau buka via server lokal.</span>
+                                        </div>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
 
                     <!-- Pagination Controls -->
                     <div class="pagination-bar">
-                        <span id="pagination-info">Menampilkan halaman 1 dari 1</span>
+                        <span id="pagination-info">0 event ditemukan</span>
                         <div class="pagination-controls">
                             <button class="page-btn" id="btn-page-prev">Sebelumnya</button>
                             <button class="page-btn" id="btn-page-next">Selanjutnya</button>
@@ -264,34 +279,34 @@
                             <div class="device-screen" id="device-screen">
                                 <div class="mock-msmile-app">
                                     <div class="mock-app-header">
-                                        <span>Konfirmasi Transfer</span>
+                                        <span>Sample Screen</span>
                                         <span class="text-xs text-muted">Target App</span>
                                     </div>
                                     <div class="mock-card">
-                                        <span class="mock-label">Rekening Sumber</span>
-                                        <span class="mock-val">Mega Dana •••• 5678</span>
+                                        <span class="mock-label">Source Field</span>
+                                        <span class="mock-val">Source Account •••• 0000</span>
                                         <div style="height: 1px; background: rgba(255,255,255,0.08); margin: 4px 0;"></div>
-                                        <span class="mock-label">Tujuan Transfer</span>
-                                        <span class="mock-val">Bank Central Asia (BCA)</span>
-                                        <span class="text-xs text-muted">0123456789 - SITI AMINAH</span>
+                                        <span class="mock-label">Destination</span>
+                                        <span class="mock-val">Recipient Bank</span>
+                                        <span class="text-xs text-muted">Account Holder</span>
                                     </div>
                                     <div class="mock-card">
-                                        <span class="mock-label">Nominal Transfer</span>
-                                        <span class="mock-val amount">Rp 1.500.000</span>
-                                        <span class="mock-label">Biaya Admin: Rp 6.500</span>
+                                        <span class="mock-label">Amount</span>
+                                        <span class="mock-val amount">Rp 0</span>
+                                        <span class="mock-label">Fee: Rp 0</span>
                                     </div>
                                     <div class="mock-input">
-                                        ••••••  (Input M-PIN)
+                                        ••••••  (Credential Input)
                                     </div>
 
                                     <div class="mock-bottom-bar">
                                         <button class="mock-btn mock-btn-cancel">Batal</button>
-                                        <button class="mock-btn mock-btn-next" id="target-element-btn">Lanjut</button>
+                                        <button class="mock-btn mock-btn-next" id="target-element-btn">-</button>
 
                                         <!-- Highlight Bounding Box -->
                                         <div class="bounding-box-overlay" id="visual-bounding-box">
                                             <div class="bounding-badge">
-                                                <span class="badge-text">HEALED: 94.2%</span>
+                                                <span class="badge-text">NO EVENT SELECTED</span>
                                             </div>
                                         </div>
                                     </div>
@@ -304,7 +319,7 @@
                     <div class="card" style="padding: 24px;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                             <h3 class="card-title">Deep Heuristic Diagnostics</h3>
-                            <span class="status-pill success">AUTONOMOUSLY HEALED</span>
+                            <span class="status-pill scrolled" id="inspector-status-pill">STANDBY</span>
                         </div>
 
                         <!-- Locator Diff Block -->
@@ -312,17 +327,17 @@
                             <div class="diff-block broken">
                                 <div class="diff-header">
                                     <span class="diff-dot red"></span>
-                                    <span>ORIGINAL FAILED LOCATOR (RESOURCE-ID BERUBAH OLEH DEV)</span>
+                                    <span>ORIGINAL FAILED LOCATOR</span>
                                 </div>
-                                <code class="diff-code" id="diff-old-locator">//android.widget.Button[@resource-id='com.example.app:id/btn_next']</code>
+                                <code class="diff-code" id="diff-old-locator">-</code>
                             </div>
 
                             <div class="diff-block healed">
                                 <div class="diff-header">
                                     <span class="diff-dot green"></span>
-                                    <span>AUTONOMOUS IN-FLIGHT HEALED XPATH (UNIQUE & ROBUST)</span>
+                                    <span>AUTONOMOUS IN-FLIGHT HEALED XPATH</span>
                                 </div>
-                                <code class="diff-code" id="diff-new-locator">//android.widget.Button[@resource-id='com.example.app:id/btn_next_transfer' and @text='Lanjut']</code>
+                                <code class="diff-code" id="diff-new-locator">-</code>
                             </div>
                         </div>
 
@@ -333,41 +348,41 @@
                             <div class="vector-bar-row">
                                 <div class="vector-meta">
                                     <span class="vector-name">Text Exact / Jaro-Winkler (Bobot: 35%)</span>
-                                    <span class="vector-val" id="vec-text">98.0%</span>
+                                    <span class="vector-val" id="vec-text">0.0%</span>
                                 </div>
-                                <div class="progress-track"><div class="progress-fill cyan" style="width: 98%;"></div></div>
+                                <div class="progress-track"><div class="progress-fill cyan" style="width: 0%;"></div></div>
                             </div>
 
                             <div class="vector-bar-row">
                                 <div class="vector-meta">
                                     <span class="vector-name">Semantic Resource-ID Overlap (Bobot: 25%)</span>
-                                    <span class="vector-val" id="vec-id">91.5%</span>
+                                    <span class="vector-val" id="vec-id">0.0%</span>
                                 </div>
-                                <div class="progress-track"><div class="progress-fill emerald" style="width: 91.5%;"></div></div>
+                                <div class="progress-track"><div class="progress-fill emerald" style="width: 0%;"></div></div>
                             </div>
 
                             <div class="vector-bar-row">
                                 <div class="vector-meta">
                                     <span class="vector-name">Content-Description / Accessibility (Bobot: 20%)</span>
-                                    <span class="vector-val" id="vec-desc">95.0%</span>
+                                    <span class="vector-val" id="vec-desc">0.0%</span>
                                 </div>
-                                <div class="progress-track"><div class="progress-fill violet" style="width: 95%;"></div></div>
+                                <div class="progress-track"><div class="progress-fill violet" style="width: 0%;"></div></div>
                             </div>
 
                             <div class="vector-bar-row">
                                 <div class="vector-meta">
                                     <span class="vector-name">Class Type & Clickability (Bobot: 10%)</span>
-                                    <span class="vector-val" id="vec-class">100.0%</span>
+                                    <span class="vector-val" id="vec-class">0.0%</span>
                                 </div>
-                                <div class="progress-track"><div class="progress-fill amber" style="width: 100%;"></div></div>
+                                <div class="progress-track"><div class="progress-fill amber" style="width: 0%;"></div></div>
                             </div>
 
                             <div class="vector-bar-row">
                                 <div class="vector-meta">
                                     <span class="vector-name">Proximity & Viewport Coordinates (Bobot: 10%)</span>
-                                    <span class="vector-val" id="vec-prox">100.0%</span>
+                                    <span class="vector-val" id="vec-prox">0.0%</span>
                                 </div>
-                                <div class="progress-track"><div class="progress-fill cyan" style="width: 100%;"></div></div>
+                                <div class="progress-track"><div class="progress-fill cyan" style="width: 0%;"></div></div>
                             </div>
                         </div>
 
@@ -430,7 +445,7 @@
                     <div class="card" style="padding: 24px;">
                         <h3 class="card-title">Hasil Evaluasi & Output .rs</h3>
                         <div id="recon-result-empty" class="recon-empty">
-                            <span style="width: 32px; height: 32px; color: var(--text-muted);" data-icon="code"></span>
+                            <span class="empty-state-icon" style="width: 32px; height: 32px;" data-icon="code"></span>
                             <p>Klik tombol <strong>"Jalankan Simulasi"</strong> untuk melihat hasil pencocokan dan spesifikasi .rs!</p>
                         </div>
                         <div id="recon-result-content" class="recon-output-wrapper hidden">
@@ -468,7 +483,7 @@
                     <div class="card" style="padding: 24px;">
                         <h3 class="card-title">Pasangan Field Terdeteksi &amp; Snapshot Spasial</h3>
                         <div id="form-result-empty" class="recon-empty">
-                            <span style="width: 32px; height: 32px; color: var(--text-muted);" data-icon="layers"></span>
+                            <span class="empty-state-icon" style="width: 32px; height: 32px;" data-icon="layers"></span>
                             <p>Klik tombol <strong>"Ekstraksi Relasi Spasial"</strong> untuk membedah relasi 2D label-value dan batas form!</p>
                         </div>
                         <div id="form-result-content" class="recon-output-wrapper hidden">
@@ -529,7 +544,7 @@
 
                         <div class="form-group" style="margin-top: 16px; margin-bottom: 20px;">
                             <label style="font-weight: 600; font-size: 0.88rem; display: block; margin-bottom: 8px;">Target Architecture Preset</label>
-                            <div class="profile-switcher" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;">
+                            <div class="profile-switcher">
                                 <button type="button" class="btn btn-secondary profile-btn active" data-target="AUTO" id="btn-target-auto">AUTO (Adaptif)</button>
                                 <button type="button" class="btn btn-secondary profile-btn" data-target="UMUM" id="btn-target-umum">UMUM (Universal)</button>
                                 <button type="button" class="btn btn-secondary profile-btn" data-target="REVAMP" id="btn-target-revamp">REVAMP (React Native)</button>
@@ -540,7 +555,7 @@
 
                         <div class="slider-group" style="margin-top: 16px;">
                             <div class="slider-header">
-                                <span>Minimum Similarity Threshold</span>
+                                <label for="slider-min-sim">Minimum Similarity Threshold</label>
                                 <span class="slider-val" id="val-min-sim">70%</span>
                             </div>
                             <input type="range" class="slider-input" id="slider-min-sim" min="0.50" max="0.95" step="0.01" value="0.70">
@@ -549,7 +564,7 @@
 
                         <div class="slider-group">
                             <div class="slider-header">
-                                <span>Text Exact / Jaro-Winkler Weight</span>
+                                <label for="slider-text-weight">Text Exact / Jaro-Winkler Weight</label>
                                 <span class="slider-val" id="val-text-weight">35%</span>
                             </div>
                             <input type="range" class="slider-input" id="slider-text-weight" min="0.00" max="0.60" step="0.01" value="0.35">
@@ -557,7 +572,7 @@
 
                         <div class="slider-group">
                             <div class="slider-header">
-                                <span>Resource-ID Semantic Weight</span>
+                                <label for="slider-id-weight">Resource-ID Semantic Weight</label>
                                 <span class="slider-val" id="val-id-weight">25%</span>
                             </div>
                             <input type="range" class="slider-input" id="slider-id-weight" min="0.00" max="0.50" step="0.01" value="0.25">
@@ -565,7 +580,7 @@
 
                         <div class="slider-group">
                             <div class="slider-header">
-                                <span>Content-Description / Accessibility Weight</span>
+                                <label for="slider-desc-weight">Content-Description / Accessibility Weight</label>
                                 <span class="slider-val" id="val-desc-weight">20%</span>
                             </div>
                             <input type="range" class="slider-input" id="slider-desc-weight" min="0.00" max="0.40" step="0.01" value="0.20">
@@ -622,7 +637,8 @@
         </div>
     </div>
 
-    <!-- Master Controller Script -->
+    <!-- File-Safe Static Bootstrap + Master Controller Script -->
+    <script src="js/static-bootstrap.js"></script>
     <script type="module" src="js/app.js"></script>
 </body>
 </html>

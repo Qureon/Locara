@@ -41,6 +41,12 @@ function renderEmptyInspectorState() {
 
     const container = document.getElementById("guards-status-grid");
     if (container) container.innerHTML = `<p class="text-muted text-sm">Belum ada event audit terpilih.</p>`;
+
+    const statusPill = document.getElementById("inspector-status-pill");
+    if (statusPill) {
+        statusPill.className = "status-pill scrolled";
+        statusPill.textContent = "STANDBY";
+    }
 }
 
 function renderInspectorDetails(evt) {
@@ -69,8 +75,22 @@ function renderInspectorDetails(evt) {
         mockBtn.textContent = evt.elementText || evt.targetHint || "Lanjut";
     }
 
+    const statusPill = document.getElementById("inspector-status-pill");
+    const status = String(evt.status || "").toUpperCase();
+    if (statusPill) {
+        if (status === "LOCKOUT") {
+            statusPill.className = "status-pill lockout";
+            statusPill.textContent = "LOCKOUT";
+        } else if (status === "SUCCESS" || status === "HEALED" || status === "SCROLLED") {
+            statusPill.className = "status-pill success";
+            statusPill.textContent = "AUTONOMOUSLY HEALED";
+        } else {
+            statusPill.className = "status-pill lockout";
+            statusPill.textContent = status || "FAILED";
+        }
+    }
+
     if (badgeText) {
-        const status = String(evt.status || "").toUpperCase();
         if (status === "LOCKOUT") {
             badgeText.textContent = "LOCKOUT: DANGER REJECTED";
             if (boundingBox) boundingBox.style.borderColor = "var(--danger)";

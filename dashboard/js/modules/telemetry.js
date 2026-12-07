@@ -111,7 +111,7 @@ function renderTelemetryTable() {
             <tr>
                 <td colspan="8" style="text-align: center; padding: 48px; color: var(--text-muted);">
                     <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
-                        <span style="width:24px; height:24px; color:var(--text-muted);">${renderIcon("info")}</span>
+                        <span class="empty-state-icon">${renderIcon("info")}</span>
                         <span>Tidak ada event yang sesuai dengan filter atau kata kunci pencarian.</span>
                     </div>
                 </td>
@@ -247,6 +247,7 @@ function updateKpiMetrics() {
         : null;
 
     const elTotal = document.getElementById("kpi-total-healed");
+    const elTotalTrend = document.getElementById("kpi-total-trend");
     const elSuccess = document.getElementById("kpi-success-rate");
     const elLatency = document.getElementById("kpi-latency");
     const elLockouts = document.getElementById("kpi-lockouts");
@@ -254,8 +255,9 @@ function updateKpiMetrics() {
     const elSanitized = document.getElementById("kpi-sanitized-or");
 
     if (elTotal) elTotal.textContent = total.toLocaleString();
+    if (elTotalTrend) elTotalTrend.textContent = total > 0 ? `${total} event tercatat` : "Menunggu Data Audit";
     if (elSuccess) elSuccess.textContent = total > 0 ? `${((success / total) * 100).toFixed(1)}%` : "0.0%";
-    if (elLatency) elLatency.textContent = avgLatency !== null ? `${avgLatency} ms` : "—";
+    if (elLatency) elLatency.textContent = avgLatency !== null ? `${avgLatency} ms` : "-";
     if (elLockouts) elLockouts.textContent = lockouts.toString();
     if (elProbes) elProbes.textContent = probes.toLocaleString();
     if (elSanitized) elSanitized.textContent = uniqueRs.toLocaleString();
