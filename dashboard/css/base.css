@@ -20,7 +20,7 @@ body {
     color: var(--text-primary);
     font-family: var(--font-sans);
     line-height: 1.5;
-    min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
     transition: background-color var(--transition-base), color var(--transition-base);
 }
@@ -53,7 +53,7 @@ code, pre {
 /* App Main Layout */
 .app-layout {
     display: flex;
-    min-height: 100vh;
+    min-height: 100dvh;
 }
 
 .main-content {

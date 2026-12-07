@@ -79,7 +79,8 @@ class LocaraHook {
 
     static double getConfiguredConfidenceThreshold(double minimumFloor) {
         try {
-            Object cfg = getLocaraClass()?.getMethod("getEngine")?.invoke(null)?.getClass()?.getMethod("getConfig")?.invoke(getLocaraClass()?.getMethod("getEngine")?.invoke(null))
+            Object engine = getLocaraClass()?.getMethod("getEngine")?.invoke(null)
+            Object cfg = engine != null ? engine.getClass().getMethod("getConfig").invoke(engine) : null
             if (cfg != null) return Math.max(minimumFloor, ((Number) cfg.getClass().getMethod("getMinConfidenceThreshold").invoke(cfg)).doubleValue())
         } catch (Throwable ignored) {}
         return minimumFloor

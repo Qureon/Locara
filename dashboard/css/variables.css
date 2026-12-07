@@ -22,7 +22,7 @@
     /* Text Colors */
     --text-primary: #F8FAFC;
     --text-secondary: #94A3B8;
-    --text-muted: #64748B;
+    --text-muted: #8390A2;
     --text-inverse: #070913;
 
     /* Brand Accents */
@@ -62,25 +62,25 @@
     /* Borders */
     --border-color: #E2E8F0;
     --border-hover: #CBD5E1;
-    --border-focus: #0284C7;
+    --border-focus: #0369A1;
 
     /* Text Colors */
     --text-primary: #0F172A;
     --text-secondary: #475569;
-    --text-muted: #94A3B8;
+    --text-muted: #5B6574;
     --text-inverse: #FFFFFF;
 
     /* Brand Accents */
-    --cyan: #0284C7;
+    --cyan: #0369A1;
     --cyan-subtle: rgba(2, 132, 199, 0.1);
     --cyan-border: rgba(2, 132, 199, 0.25);
-    --emerald: #059669;
+    --emerald: #047857;
     --emerald-subtle: rgba(5, 150, 105, 0.1);
     --emerald-border: rgba(5, 150, 105, 0.25);
     --violet: #7C3AED;
     --violet-subtle: rgba(124, 58, 237, 0.1);
     --violet-border: rgba(124, 58, 237, 0.25);
-    --amber: #D97706;
+    --amber: #B45309;
     --amber-subtle: rgba(217, 119, 6, 0.1);
     --amber-border: rgba(217, 119, 6, 0.25);
     --danger: #DC2626;

@@ -430,13 +430,19 @@
     color: var(--text-primary);
     font-family: var(--font-mono);
     font-size: 0.84rem;
-    outline: none;
     transition: border-color var(--transition-fast);
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
     border-color: var(--border-focus);
+}
+
+.form-group input:focus-visible,
+.form-group textarea:focus-visible {
+    border-color: var(--border-focus);
+    outline: 2px solid var(--border-focus);
+    outline-offset: 1px;
 }
 
 .form-actions {

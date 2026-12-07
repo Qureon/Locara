@@ -8,6 +8,7 @@ import java.nio.file.Files;
  * Standalone Command Line Interface (CLI) router for Locara by Qureon.
  */
 public class LocaraCli {
+    private static final String DEFAULT_VERSION = "1.16.1";
 
     public static void main(String[] args) {
         int exitCode = execute(args);
@@ -122,8 +123,14 @@ public class LocaraCli {
         return false;
     }
 
+    private static String resolveVersion() {
+        Package pkg = LocaraCli.class.getPackage();
+        String implVersion = pkg != null ? pkg.getImplementationVersion() : null;
+        return (implVersion != null && !implVersion.isBlank()) ? implVersion : DEFAULT_VERSION;
+    }
+
     private static void printUsage() {
-        System.out.println("Locara by Qureon CLI v1.16.1 — Autonomous Mobile Recon & Synthesizer");
+        System.out.println("Locara by Qureon CLI v" + resolveVersion() + " - Autonomous Mobile Recon & Synthesizer");
         System.out.println("Usage:");
         System.out.println("  locara --xml <path> --hint <hint> [--action TAP] [--out <rs>] [--project-dir <dir>] [--no-audit]");
         System.out.println("  locara sanitize-or --path <path> [--fix] [--no-backup]");
