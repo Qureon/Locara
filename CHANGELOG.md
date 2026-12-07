@@ -5,6 +5,16 @@ This project adheres strictly to [Semantic Versioning (SemVer 2.0.0)](https://se
 
 ---
 
+## [v1.16.2] - 2026-12-07
+### Added
+- **Multi-Stack GitHub Actions CI & Cross-Platform Verifiers (`.github/workflows/ci.yml`, `tools/verify.sh`, `tools/verify.ps1`)**: Added automated CI workflows for Java 17 Gradle tests, Python `unittest`, Dashboard JS unit tests, Playwright & Cucumber TypeScript `typecheck` + `test:unit`, and a `<= 300`-line production modularity guard, alongside cross-platform POSIX and PowerShell verification runners.
+
+### Fixed
+- **Dashboard WCAG 2.2 AA Accessibility & Mobile Viewport (`dashboard/css/variables.css`, `dashboard/css/components.css`, `dashboard/css/tabs.css`, `dashboard/css/base.css`, `dashboard/index.html`)**: Calibrated Dark and Light theme text/accent tokens (`--text-muted`, `--cyan`, `--emerald`, `--amber`, `--border-focus`) to pass `>= 4.5:1` WCAG AA contrast, restored `:focus-visible` keyboard focus rings on search and form inputs, migrated viewport minimums from `100vh` to `100dvh`, and cleaned meta description punctuation.
+- **TypeScript ESM Package Parity, CLI Versioning & Groovy Hook Hygiene (`integrations/playwright/package.json`, `integrations/cucumber/package.json`, `integrations/katalon/LocaraHook.groovy`, `src/main/java/com/qureon/locara/cli/LocaraCli.java`, `dashboard/tests/test_dashboard_server.py`)**: Enabled `"type": "module"` and unified `typecheck` / `test:unit` scripts across Playwright and Cucumber packages, eliminated double `getEngine()` reflection invocation in `LocaraHook.getConfiguredConfidenceThreshold`, resolved `LocaraCli` usage version dynamically from JAR `Implementation-Version`, and bound dashboard server version assertions to `server.ENGINE_VERSION`.
+
+---
+
 ## [v1.16.1] - 2026-11-23
 ### Security
 - **Dashboard Static-Asset Allowlist & Offline Hardening (`dashboard/http_utils.py`, `dashboard/server.py`, `dashboard/index.html`, `dashboard/report_template.py`)**: Restricted static file serving to frontend assets (`/`, `/index.html`, `/assets/`, `/css/`, `/js/` with strict extension and traversal checks) so backend Python modules, tests, dotfiles, and `__pycache__` return HTTP `403`; removed external Google Fonts CDN references for 100% offline compliance; guarded XML/HTML DOM parsing (`<parsererror>` rejection in `playground-engine.js`, fail-closed XXE parsing in `PageSourceParser`).

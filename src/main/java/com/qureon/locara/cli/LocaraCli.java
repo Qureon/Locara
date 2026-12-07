@@ -8,7 +8,7 @@ import java.nio.file.Files;
  * Standalone Command Line Interface (CLI) router for Locara by Qureon.
  */
 public class LocaraCli {
-    private static final String DEFAULT_VERSION = "1.16.1";
+    private static final String DEFAULT_VERSION = "1.16.2";
 
     public static void main(String[] args) {
         int exitCode = execute(args);
