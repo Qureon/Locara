@@ -7,8 +7,8 @@
 export const APP_CONFIG = {
     name: "Locara Mission Control",
     byline: "Powered by Qureon",
-    version: "1.16.2",
-    semver: "v1.16.2",
+    version: "1.16.3",
+    semver: "v1.16.3",
     organization: "Qureon Autonomous QA Platform",
     targetProject: "Mobile & Web Automation Suite",
     defaultPageSize: 6,

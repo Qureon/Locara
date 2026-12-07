@@ -5,7 +5,7 @@
 ### Adaptive Locator Intelligence & Universal Self-Healing Engine
 *An autonomous, offline-first self-healing engine for resilient mobile & hybrid test automation.*
 
-[![Version](https://img.shields.io/badge/version-1.16.2-00E5FF?style=flat-square&logo=semver)](https://github.com/Qureon/Locara/releases)
+[![Version](https://img.shields.io/badge/version-1.16.3-00E5FF?style=flat-square&logo=semver)](https://github.com/Qureon/Locara/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg?style=flat-square)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-167%2F167%20passing-10B981?style=flat-square)](build.gradle)
 [![Java](https://img.shields.io/badge/java-17%20%7C%2021%20%7C%2024-orange?style=flat-square&logo=openjdk)](build.gradle)
@@ -52,6 +52,7 @@ Locara menerapkan prinsip **In-Flight Zero-Interruption**:
 20. **Enterprise Modularization, True Ghost Mode & Type Safety (v1.16.0)**: Dekomposisi bersih seluruh modul inti Java/Groovy/Python/JS (`<300` baris/berkas), `AppiumDriverActionBridge` & `LocaraLogger` DRY terpusat, native `Mobile.*` Ghost Mode fallback pada `LocaraKeywords.groovy`, penemuan otomatis `Include/config/locara.properties`, penghapusan `: any` TypeScript, serta perluasan suite uji (`120` JUnit + `14` Python `unittest` + `6` Node tests).
 21. **Audit Hardening, Security Allowlist, Offline Dashboard & Expanded Regression Suite (v1.16.1)**: Perbaikan reflection `LocaraKeywords`/`ReflectiveAccessUtil` & `PlaywrightReflectionBridge`/`KatalonDriverBridge`/`OverlayAirbag`, `HealConfig.loadDefault()` terpusat dengan root `locara.local.properties` override, static-asset allowlist + RFC 9110 `HEAD` + locked atomic `locara.properties` persistence, 100% offline dashboard (zero external CDN) & live state analytics/inspector tanpa data fabrikasi, Android 14+ `OverlayAirbag` & token-boundary `DangerKeywordGuard`/`polarity-guard.ts`, multi-bracket Playwright MCP parsing + `inputType` scoring + `data-test` parity + `VISIBLE` DOM harvesting, isolasi CLI (`--project-dir`, `--no-audit`), serta perluasan suite uji ke `167/167` (`130` JUnit + `21` Python `unittest` + `16` Node tests).
 22. **Multi-Stack CI, WCAG 2.2 AA Dashboard & Hygiene Hardening (v1.16.2)**: Pipeline CI GitHub Actions multi-stack (`.github/workflows/ci.yml`), runner verifikasi lintas OS (`tools/verify.sh` & `tools/verify.ps1`), kalibrasi kontras WCAG 2.2 AA & ring `:focus-visible` serta `100dvh` pada Mission Control Dashboard, paritas ESM `"type": "module"` + script `typecheck`/`test:unit` di integrasi Playwright & Cucumber, serta resolusi versi JAR manifest dinamis di `LocaraCli` & efisiensi refleksi `LocaraHook`.
+23. **Mission Control UI Overhaul, `file://` Direct-Open & Mobile Overflow Fix (v1.16.3)**: Bootstrap non-modul `dashboard/js/static-bootstrap.js` untuk hidrasi SVG icon, banner pratinjau `file://`, navigasi tab, dan toggle tema Dark/Light saat dibuka langsung lewat `file://`; grid KPI 3x2 seimbang tanpa kartu yatim, pembersihan angka dummy bawaan HTML, perbaikan overflow horizontal mobile (`min-width: 0`), sinkronisasi `#inspector-status-pill`, dan label aksesibel pada search serta slider.
 
 ---
 
@@ -106,8 +107,8 @@ Tolong unduh engine test automation offline "Locara" versi rilis terbaru dari re
 https://github.com/Qureon/Locara/releases/latest
 
 Langkah yang perlu kamu lakukan:
-1. Cek tag rilis terbaru dari API GitHub (misal `v1.16.2`).
-2. Download asset file `.jar` biner (contoh: `locara-1.16.2.jar`) dari Releases tersebut.
+1. Cek tag rilis terbaru dari API GitHub (misal `v1.16.3`).
+2. Download asset file `.jar` biner (contoh: `locara-1.16.3.jar`) dari Releases tersebut.
 3. Simpan file .jar tersebut langsung ke dalam folder: Drivers/ di root workspace proyek Katalon ini.
 4. Hapus versi locara-*.jar lama jika sebelumnya ada di dalam folder Drivers/.
 5. Pastikan ukuran file terunduh sekitar ~200 KB dan tidak korup.
@@ -256,14 +257,14 @@ Jalankan evaluasi heuristik dan inspeksi langsung dari terminal:
 
 ```bash
 # 1. Evaluasi & generate file .rs dari berkas XML dump (dengan isolasi direktori proyek / tanpa ledger)
-java -jar locara-1.16.2.jar --xml dump.xml --hint "Lanjut Transfer" --out "Object Repository/Transfer/btn_Lanjut.rs" --project-dir /path/to/project
-java -jar locara-1.16.2.jar --xml dump.xml --hint "Lanjut Transfer" --no-audit
+java -jar locara-1.16.3.jar --xml dump.xml --hint "Lanjut Transfer" --out "Object Repository/Transfer/btn_Lanjut.rs" --project-dir /path/to/project
+java -jar locara-1.16.3.jar --xml dump.xml --hint "Lanjut Transfer" --no-audit
 
 # 2. Inspeksi seluruh elemen interaktif dalam XML / HTML
-java -jar locara-1.16.2.jar --xml dump.xml --inspect
+java -jar locara-1.16.3.jar --xml dump.xml --inspect
 
 # 3. Audit konvensi penamaan .rs, .tc, dan script Groovy
-java -jar locara-1.16.2.jar audit-naming --dir .
+java -jar locara-1.16.3.jar audit-naming --dir .
 ```
 
 ---

@@ -5,6 +5,15 @@ This project adheres strictly to [Semantic Versioning (SemVer 2.0.0)](https://se
 
 ---
 
+## [v1.16.3] - 2026-12-07
+### Added
+- **`file://` Direct-Open UI Bootstrap (`dashboard/js/static-bootstrap.js`)**: Added a classic non-module bootstrap that hydrates all SVG icons (`[data-icon]`, `#theme-icon`), displays a `#file-mode-banner` with a 1-click copy command for `python3 dashboard/server.py`, and enables tab switching, Dark/Light theme toggling, filter chips, and settings sliders even when `dashboard/index.html` is opened directly via `file://`.
+
+### Fixed
+- **Mission Control Dashboard Layout, Honest State & Mobile Polish (`dashboard/index.html`, `dashboard/css/base.css`, `dashboard/css/components.css`, `dashboard/css/responsive.css`, `dashboard/js/modules/telemetry.js`, `dashboard/js/modules/inspector.js`)**: Converted the KPI grid to a balanced 3x2 layout (`repeat(3, minmax(0, 1fr))`), split the header into a clean 2-zone bar, stacked the search box and filter chips to prevent placeholder truncation, removed fabricated initial KPI/Visual Inspector metrics (`1,428`, `99.4%`, `4,087`, legacy bank sample strings), fixed narrow/mobile horizontal overflow (`min-width: 0` on `.main-content` & `.card` plus responsive `.mobile-frame`), added `.empty-state-icon` stroke/fill styling so empty-state SVG icons never render as solid fills, wired `#inspector-status-pill` and `#kpi-total-trend` live updates, and added accessible labels on `#log-search` and settings sliders.
+
+---
+
 ## [v1.16.2] - 2026-12-07
 ### Added
 - **Multi-Stack GitHub Actions CI & Cross-Platform Verifiers (`.github/workflows/ci.yml`, `tools/verify.sh`, `tools/verify.ps1`)**: Added automated CI workflows for Java 17 Gradle tests, Python `unittest`, Dashboard JS unit tests, Playwright & Cucumber TypeScript `typecheck` + `test:unit`, and a `<= 300`-line production modularity guard, alongside cross-platform POSIX and PowerShell verification runners.

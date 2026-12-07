@@ -1,6 +1,6 @@
 /**
  * ==============================================================================
- * LOCARA MISSION CONTROL — SPATIAL & FORM INSPECTOR MODULE (v1.16.2)
+ * LOCARA MISSION CONTROL — SPATIAL & FORM INSPECTOR MODULE (v1.16.3)
  * Visualizes 2D bounding box Left-to-Right and Top-to-Bottom field alignment,
  * section boundary detection, and key-value receipt pairing.
  * ==============================================================================

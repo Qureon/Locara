@@ -1,6 +1,6 @@
 {
   "name": "@qureon/cucumber-locara",
-  "version": "1.16.2",
+  "version": "1.16.3",
   "type": "module",
   "description": "Locara by Qureon: Autonomous BDD & Gherkin Self-Healing Step Definitions for Cucumber, Playwright, and Appium",
   "main": "dist/index.js",
