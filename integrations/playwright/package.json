@@ -1,12 +1,14 @@
 {
   "name": "@qureon/playwright-locara",
   "version": "1.16.1",
+  "type": "module",
   "description": "Locara by Qureon: Autonomous Self-Healing & Semantic Recovery Engine for Playwright Test, MCP, and Azure Playwright Testing",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
+    "test:unit": "node --test tests/playwright_locara.test.mjs",
     "test": "playwright test"
   },
   "keywords": [
